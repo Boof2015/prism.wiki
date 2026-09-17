@@ -6,7 +6,7 @@ This is a short retrospective buffer, not a conventional long-form recorder.
 
 ## Enabling the buffer
 
-Open **Settings > Audio** or use the tray's **Rolling Capture** submenu. Choose:
+Open **Settings > Rolling Capture** or use the tray's **Rolling Capture** submenu. Choose:
 
 - **Off** — default; no rolling buffer memory is allocated;
 - **5 seconds**;
@@ -16,7 +16,7 @@ Open **Settings > Audio** or use the tray's **Rolling Capture** submenu. Choose:
 
 When enabled, the toolbar shows a **Clip** chip and the buffer progresses through states such as **Waiting**, **Filling**, and **Ready**.
 
-Changing the capture source or restarting capture clears the current history. Wait for the buffer to refill before dragging if you need the full selected duration.
+Changing the capture source or restarting capture clears the current history. Changing the duration retains the newest audio that fits: a shorter duration trims older history, while a longer duration needs time to fill the added space. Selecting **Off** under Rolling Capture releases the buffer. Wait for the buffer to refill before dragging if you need the full selected duration.
 
 ## Creating a clip
 
@@ -38,10 +38,21 @@ and that file is placed on the operating system's drag operation. Use the folder
 
 ## WAV format
 
-Rolling clips are standard 16-bit PCM WAV files. They use:
+Choose **WAV format** under **Settings > Rolling Capture**:
+
+| Format | When to choose it | Tradeoff |
+| --- | --- | --- |
+| **16-bit PCM** | Smaller files and broad compatibility; the default | Reduces the float samples to 16-bit precision and clips values outside full scale |
+| **32-bit float** | Editing in a compatible DAW while retaining captured precision and above-full-scale samples | Approximately twice the audio data size of 16-bit PCM |
+
+The buffer retains floating-point samples regardless of the export choice. Changing format affects the next export without clearing history. The preference is remembered between launches and stays outside rack profiles.
+
+Float export preserves samples already captured above full scale, including those raised by Prism's Trim, so they can be attenuated later. It cannot recover an original signal already clipped by a source or device. Exports are not normalized or dithered.
+
+Both formats use:
 
 - the current capture sample rate;
-- mono or stereo channels matching the active captured stream;
+- mono or stereo channels matching the routed input stream or selected Bridge;
 - the selected rolling duration, or less when the buffer has not filled yet.
 
 Input Trim is applied before the rolling buffer, so the WAV matches the level Prism's analyzers receive. Module settings, display tilt, themes, and render FPS do not change the recorded audio.
@@ -50,7 +61,7 @@ Input Trim is applied before the rolling buffer, so the WAV matches the level Pr
 
 Prism allocates the rolling memory only while a non-Off duration is selected. Longer duration, higher sample rate, and stereo input use more memory.
 
-Audio is retained in memory until a clip is requested. Dragging the chip writes a WAV to `Documents/Prism Captures`; those files remain on disk until you remove them. Repeated drags therefore consume storage even if the destination application imports or copies the file elsewhere.
+At 48 kHz stereo, 60 seconds of float buffer uses approximately 23 MB, independent of export format. Audio is retained in memory until a clip is requested. Dragging the chip writes a WAV to `Documents/Prism Captures`; those files remain on disk until you remove them. Repeated drags therefore consume storage even if the destination application imports or copies the file elsewhere.
 
 ## Choosing a duration
 
@@ -70,7 +81,7 @@ Turn rolling capture Off when it is not appropriate, verify the selected source 
 
 - **Waiting** usually means capture has not started or no usable frames have arrived.
 - **Filling** means a partial clip may be available but the selected duration is not yet retained.
-- If capture is in error, correct it under **Settings > Audio** and select **Retry**.
+- If capture is in error, correct it under **Settings > Audio > Source** and select **Retry**.
 - After changing devices, let the new buffer refill.
 - Confirm the destination accepts file drag-and-drop; otherwise open `Documents/Prism Captures` and import the WAV manually.
 

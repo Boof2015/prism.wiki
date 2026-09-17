@@ -30,6 +30,19 @@ Keep the `.iro` file extension, preserve its required keys, and use the supplied
 
 The built-in Default theme is protected. Copy the template or another user theme instead of trying to overwrite the built-in entry.
 
+## Waterfall and comparison colors
+
+The template includes optional scope-specific colors. Existing version 2 themes continue to work without adding every new field; missing optional values use the resolved theme defaults.
+
+| Section | Keys | Visible effect |
+| --- | --- | --- |
+| `[Waterfall]` | `line`, `background`, `guides`, `labels` | Ridge line, canvas, and guide/readout colors |
+| `[Waterfall]` | `heat_low`, `heat_mid`, `heat_high` | Level palette when Waterfall's Heat mode is selected |
+| `[Spectrum]` | `reference_line` | Dashed reference-track curve |
+| `[Vectorscope]` | `phase_risk` | Shaded phase-warning regions |
+
+Copy the current `_TEMPLATE.iro` value syntax and use **Refresh** after editing. Color does not change the measurement or phase-warning boundaries. Built-in themes include matching Vectorscope warning colors; choose enough contrast to keep the shading useful in an overlay.
+
 ## Themes and profiles
 
 Theme selection is global and is not stored in desktop `.prsm` profiles. Switching layout profiles therefore keeps the current theme.
@@ -40,7 +53,7 @@ The TUI reads the same Prism theme directory. Use its appearance setting or the 
 
 ## Window background modes
 
-Open **Settings > Window** to choose:
+Open **Settings > Appearance > Background** to choose:
 
 | Mode | Result | Availability |
 | --- | --- | --- |

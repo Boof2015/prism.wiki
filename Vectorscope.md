@@ -26,7 +26,7 @@ XY is the default mode.
 - A pattern leaning toward one channel indicates left/right imbalance.
 - A circular or diffuse pattern can come from decorrelation, ambience, modulation, or noise.
 
-The outside of the left/right reference guide is subtly shaded in applicable modes. Points there are instantaneously Side-dominant. Brief excursions are normal; sustained behavior deserves a correlation and mono check.
+The outside of the left/right reference guide is subtly shaded in applicable modes. Its color follows the theme's `phase_risk` setting; see [Themes and Transparent Overlays](Themes-and-Transparent-Overlays#waterfall-and-comparison-colors). Points there are instantaneously Side-dominant. Brief excursions are normal; sustained behavior deserves a correlation and mono check.
 
 ## References differ by projection
 

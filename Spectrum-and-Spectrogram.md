@@ -6,6 +6,8 @@ Spectrum and Spectrogram both show frequency content, but answer different quest
 
 Use Spectrum to inspect tonal balance, dominant notes, resonances, and changing energy across the frequency range.
 
+Spectrum settings have **General** and **Reference** tabs. General contains the controls below. Reference loads a whole-track comparison with Overlay, Difference, trim, and Match level; see [Spectrum Reference Tracks](Spectrum-Reference-Tracks) for the complete workflow.
+
 ### Spectrum controls
 
 | Control | Choices | What it changes |
@@ -57,9 +59,12 @@ Use Spectrogram when the timing of frequency events matters. Each new slice is a
 | **Speed** | `1`–`8` | Scroll rate and the amount of history visible. Default: `2`. |
 | **Contrast** | `0.5`–`2.0` | Separation between faint and strong content. Default: `1.0`. |
 | **Tilt** | `-2`–`8` dB/oct | Frequency-dependent display compensation. Default: `4` dB/oct. |
+| **Timeline** | Off, Bars + Beats, Seconds | Host ruler for desktop Bridge input only. Default: Bars + Beats; missing beat metadata falls back to seconds. |
 | **Frequency Grid** | On/Off | Shows frequency guides over the history. Default: On. |
 
 **Classic** gives a conventional FFT history. **Focused** uses Prism's earlier focused presentation. **Sharp** and **Sharper** preserve more detail with frequency reassignment; they can make tonal lines and transient structure more distinct at additional processing cost.
+
+Timeline loop, seek, and gap markers are explained in [Prism Bridge](Prism-Bridge#bars-beats-and-seconds). For a layered-curve view of frequency history, see [Waterfall](Waterfall).
 
 ## Scale and range tips
 
@@ -75,7 +80,7 @@ At a 44.1 kHz capture rate, the upper limit is about 22.05 kHz even when Extende
 
 Both scopes support `0°`, `90°`, `180°`, and `270°` rotation plus horizontal mirroring. These controls transform the complete canvas and are useful for narrow vertical overlays.
 
-Press and drag within either scope to show its measurement crosshair. Spectrum reports the frequency and level under the pointer. Spectrogram reports the time/frequency position and intensity represented by that point. The overlay remains aligned after rotation or mirroring.
+Press and drag within either scope to show its measurement crosshair. Spectrum reports the frequency and level under the pointer. Spectrogram reports frequency, musical pitch, and time history at that point. The overlay remains aligned after rotation or mirroring. Enable [Linked Analysis](Understanding-the-Scopes#linked-analysis) to share compatible frequency or history guides with other desktop scopes.
 
 ## Practical starting points
 

@@ -17,7 +17,7 @@ All six are enabled by default. Hide elements to make a compact ticker or cover-
 
 ## Provider priority
 
-Open **Settings > Now Playing** and drag providers into priority order. Prism evaluates available providers in that order. The highest-priority configured provider that begins playing takes control immediately.
+Open **Settings > Now Playing > Configure...** and drag providers into priority order. Prism evaluates available providers in that order. The highest-priority configured provider that begins playing takes control immediately.
 
 Priority is useful when more than one supported player is open. It is not a playlist order and does not start an application by itself.
 
@@ -37,7 +37,7 @@ Enter the address and Astra API token, then save. The token is stored through th
 - **Clear Token** removes the stored credential.
 - A custom address is useful only when Astra has deliberately been exposed at another trusted address.
 
-Prism connects to Astra only while the Now Playing module is visible in the rack or detached into its own window. Hiding the module stops that live connection.
+Providers remain active while the Now Playing module is visible or its dedicated configuration window is open. Hiding the module alone does not stop checks while that window remains open. Close it as well when you want unused provider connections to stop. Opening the rack's general settings alone does not activate provider checks; use **Configure...** to open the dedicated window.
 
 ## Spotify
 
@@ -51,7 +51,17 @@ Metadata and controls depend on what the installed Spotify client and operating 
 
 ## TIDAL
 
-TIDAL is shown for future priority configuration but is currently **Coming soon** and unavailable as a functional provider. Moving its row does not enable metadata or controls.
+TIDAL reads local playback without a TIDAL account login or developer key in Prism. Start a supported client, open the configuration window, and use **Retry** if its session has not appeared.
+
+| Platform | Metadata and artwork | Playback controls |
+| --- | --- | --- |
+| Windows | Reads the local TIDAL system media session | Play/pause, previous, and next when exposed by the session |
+| macOS | Track information and progress while TIDAL owns system Now Playing; artwork only when macOS supplies it | Use the TIDAL app; Prism does not provide TIDAL transport controls on macOS |
+| Linux | Reads a compatible dedicated client such as TIDAL Hi-Fi through MPRIS | Available when the client exposes them |
+
+On macOS, install TIDAL.app and keep it playing as the active system media source. Compatibility depends on macOS exposing the local information. On Linux, enable MPRIS in the client and ensure `gdbus` can reach the same desktop session bus. Browser tabs are not supported as TIDAL sources.
+
+Provider priority affects metadata selection, not the audio device or Bridge being analyzed. Selecting TIDAL here does not route its audio into Prism.
 
 ## Provider status
 
@@ -70,11 +80,12 @@ The transport controls are enabled only when an active provider reports that the
 
 If the module is empty or stale:
 
-1. Confirm the module is enabled or detached and visible.
+1. Confirm the module is visible, or open **Now Playing > Configure...** to keep provider checks active.
 2. Confirm the intended provider is playing and is above other active providers in priority.
 3. Open provider settings and check its status.
 4. For Astra, confirm Astra's local API is enabled, the address is reachable, and the token is current.
 5. For Spotify on macOS, review Automation permission for Prism; on Linux, confirm the player exposes an MPRIS session.
-6. Select **Retry** after changing the provider state.
+6. For TIDAL, check the platform requirements above; missing macOS transport buttons are expected.
+7. Select **Retry** after changing the provider state.
 
 See [Troubleshooting](Troubleshooting) for operating-system permission and secure-storage guidance.

@@ -18,6 +18,8 @@
 
 - [Understanding the Scopes](Understanding-the-Scopes)
 - [Spectrum and Spectrogram](Spectrum-and-Spectrogram)
+- [Waterfall](Waterfall)
+- [Spectrum Reference Tracks](Spectrum-Reference-Tracks)
 - [Oscilloscope and Waveform](Oscilloscope-and-Waveform)
 - [Vectorscope](Vectorscope)
 - [Level and Loudness Meters](Level-and-Loudness-Meters)
@@ -25,10 +27,10 @@
 ### Other Frontends
 
 - [DAW Plugins](DAW-Plugins)
+- [Prism Bridge](Prism-Bridge)
 - [Terminal UI](Terminal-UI)
 
 ### Project
 
 - [Releases](https://github.com/Boof2015/prism/releases)
 - [Report an issue](https://github.com/Boof2015/prism/issues)
-

@@ -1,12 +1,10 @@
 # Terminal UI
 
-`prism-tui` is Prism's native terminal frontend. It captures a system output and presents the seven audio analyzers in an editable terminal rack without starting the desktop interface.
+`prism-tui` is Prism's native terminal frontend. It captures a system output and offers eight audio analyzers in an editable terminal rack without starting the desktop interface.
 
 Interactive mode needs a terminal at least 44 columns by 12 rows. It captures output only: microphone/input capture, Now Playing, rolling WAV capture, and desktop windows are not available in the TUI.
 
-The Default TUI profile places all seven analyzers across three rows. If the terminal cannot fit every configured panel at its usable minimum size, Prism temporarily leaves some panels out of the rendered rack until more space is available; it does not remove them from the saved layout.
-
-![Prism terminal rack](images/terminal-ui.png)
+The Default TUI profile retains its original seven analyzers across three rows. Waterfall is available as an eighth analyzer; add it through the layout editor rather than expecting an update to replace your layout. If the terminal cannot fit every configured panel at its usable minimum size, Prism temporarily leaves some panels out of the rendered rack until more space is available; it does not remove them from the saved layout.
 
 ## Starting and selecting an output
 
@@ -33,6 +31,8 @@ During a session, press `o` to choose another output. Use Up/Down and Enter to s
 - Windows uses the system output capture backend.
 - Linux uses PulseAudio monitor capture; PipeWire needs its PulseAudio compatibility service.
 
+DAW Bridge input, the channel-routing matrix, spectrum reference files, Linked Analysis, and host timeline rulers are desktop workflows and are not exposed in the TUI.
+
 The desktop app and TUI can have different selected sources. The TUI does not offer input-device mode.
 
 ## Navigation
@@ -41,7 +41,7 @@ The desktop app and TUI can have different selected sources. The TUI does not of
 | --- | --- |
 | `Tab` / `Shift-Tab` | Focus the next or previous visible scope |
 | `Enter` | Expand the focused scope or restore the rack |
-| `1`–`7` | Focus Spectrum, Oscilloscope, Vectorscope, VU, LUFS, Spectrogram, or Waveform |
+| `1`–`8` | Focus Spectrum, Oscilloscope, Vectorscope, VU, LUFS, Spectrogram, Waveform, or Waterfall respectively |
 | `o` | Choose the system output |
 | `p` | Open profiles |
 | `s` | Open settings |
@@ -69,7 +69,7 @@ Press `l`, then use:
 | `?` | Show layout help and fallback keys |
 | `Enter` | Finish layout editing |
 
-The numbered scope keys also act as layout shortcuts. Prism enforces usable minimum panel sizes; a very small terminal may show fewer complete panes until it is enlarged.
+To add Waterfall, press `l`, then `a` and choose Waterfall; `8` is its numbered scope shortcut. The numbered scope keys also act as layout shortcuts. Prism enforces usable minimum panel sizes; a very small terminal may show fewer complete panes until it is enlarged.
 
 ## Settings
 
@@ -88,6 +88,15 @@ Press `s`. Choose a settings page with Up/Down and Enter, then select a setting 
 
 | Page and setting | Choices or range | Default | What it changes |
 | --- | --- | --- | --- |
+| Waterfall — **History** | `1`–`30` seconds | `5s` | Duration of spectrum history |
+| Waterfall — **Ridges** | Sparse, Balanced, Dense | Balanced | Visible curve density, adapted to panel size without shortening history |
+| Waterfall — **Heat colors** | On/Off | Off | Level-based heat palette instead of theme-colored ridges |
+| Waterfall — **Guides** | On/Off | On | Frequency and history-time guides |
+| Waterfall — **FFT size** | `1024`, `2048`, `4096`, `8192`, `16384` | `2048` | Frequency detail versus response time and processing work |
+| Waterfall — **Frequency scale** | Log, Mel, Linear | Log | Frequency spacing |
+| Waterfall — **Audible range** | On/Off | Off | On selects 20 Hz–20 kHz; Off selects 10 Hz–24 kHz, both limited by the source sample rate |
+| Waterfall — **Smoothing** | `0`–`0.99`, `0.01` steps | `0.90` | Steadiness of each curve before it enters history |
+| Waterfall — **Display tilt** | `-2`–`8 dB/oct`, `0.1` steps | `2 dB/oct` | Visual tilt around 1 kHz |
 | Spectrum — **Peak readout** | On/Off | On | Shows the strongest stable frequency in the panel title. |
 | Spectrum — **Display tilt** | `-2.0`–`8.0 dB/oct`, `0.1` steps | `2.0 dB/oct` | Visually offsets the spectrum around 1 kHz; it does not apply EQ. |
 | Oscilloscope — **Pitch lock** | On/Off | On | Stabilizes a periodic waveform around its detected fundamental. |
@@ -115,6 +124,8 @@ Press `s`. Choose a settings page with Up/Down and Enter, then select a setting 
 Oscilloscope Frequency readout requires Pitch lock. Turning Pitch lock off also turns its frequency readout off.
 
 TUI Spectrogram clarity offers Classic, Sharp, and Sharper. Vectorscope detail offers Balanced, Detailed, and Maximum; higher density costs more terminal drawing work.
+
+See [Waterfall](Waterfall) for reading the ridges and choosing history, density, and smoothing. Its settings are saved with TUI profiles.
 
 ## Terminal modes and refresh rate
 

@@ -10,7 +10,9 @@ A Prism desktop profile saves:
 
 - module visibility and order;
 - relative docked widths;
-- all module-specific settings;
+- all module-specific settings, including Waterfall and host-timeline preferences;
+- the Linked Analysis preference;
+- Spectrum reference curves, their track name, trim, and comparison view;
 - which modules are detached into separate windows.
 
 Prism also keeps local metadata for the main and detached window positions and sizes. This local geometry is associated with the profile but is deliberately omitted from exported `.prsm` files, preventing another computer's monitor coordinates from placing imported windows off-screen.
@@ -19,11 +21,12 @@ Prism also keeps local metadata for the main and detached window positions and s
 
 The following are application or machine choices rather than shareable profile content:
 
-- active audio source and its device identifier;
-- input trim and rolling-capture duration;
+- active audio source, its device or Bridge identifier, and per-source channel routing;
+- input trim, rolling-capture duration, and WAV export format;
 - theme selection;
 - render frame target;
 - Solid, Blurred, or Clear window background;
+- Windows screen-space reservation and the dock's local monitor, edge, and size;
 - close-to-tray, login, and tray behavior;
 - Now Playing provider credentials and priority.
 
@@ -52,6 +55,8 @@ Open the profile menu and use:
 
 The built-in **Default** profile cannot be renamed or deleted. Use **Save as New Profile** when you want a permanent variation of it.
 
+Profile dialogs follow the current theme. In a name prompt, the text field is focused and selected so you can type a replacement immediately. A blank name cannot be submitted. Press Enter to accept the prompt or Escape to cancel; use Tab to focus a specific button in a confirmation before activating it. Longer dialog text can scroll while the action buttons remain available.
+
 Deleting a user profile removes its managed `.prsm` file and local window metadata after a **This cannot be undone** confirmation. If it was active, the current rack remains on-screen as a working setup with no active profile; save it as a new profile before loading something else if you still need it. Themes, captured WAV files, and audio-device preferences are not deleted.
 
 ## Importing and sharing `.prsm` files
@@ -66,7 +71,9 @@ Documents/Prism Profiles
 
 An exported/current `.prsm` file contains the shareable layout and scope configuration, including detached state, but not machine-specific coordinates or secrets.
 
-Current Prism profiles use format version 4. If an invalid or unsupported file cannot be imported, keep the original file and try opening it with the Prism release that created it before recreating or exporting the layout.
+Current Prism profiles use format version 7. Supported older formats remain importable: older profiles without Linked Analysis start with it Off, and Waterfall is kept hidden when it was absent from the saved layout. A newer profile may not open in an older Prism release. If an invalid or unsupported file cannot be imported, keep the original file and try opening it with the Prism release that created it before recreating or exporting the layout.
+
+A saved [Spectrum reference](Spectrum-Reference-Tracks#profiles-projects-and-sharing) includes analyzed curves rather than the original audio. The comparison can be recalled without that file, but the profile cannot play or reconstruct the recording. Inspect its track name before sharing a profile if filenames are sensitive.
 
 ## Detached-window behavior
 
@@ -82,4 +89,4 @@ See [Terminal UI](Terminal-UI) for its profile and command-line controls.
 
 ## Backup guidance
 
-Back up `Documents/Prism Profiles` if your layouts are important. A profile does not contain audio, rolling-capture WAV files, provider tokens, or themes; back those up separately as needed.
+Back up `Documents/Prism Profiles` if your layouts are important. A profile can contain reference curves and a track name, but does not contain playable reference audio, rolling-capture WAV files, provider tokens, or themes; back those up separately as needed.

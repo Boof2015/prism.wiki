@@ -15,11 +15,13 @@ The toolbar provides:
 - the rolling **Clip** chip when rolling capture is enabled;
 - **Reposition window**, **Settings**, **Pin to top**, **Minimize**, and **Close**.
 
+On Hyprland with native Wayland, settings may not appear until you move the window. See the [Hyprland settings workaround](Troubleshooting#settings-do-not-appear-until-the-window-is-moved-on-hyprland).
+
 On platforms without native drag regions, hold `Alt` and drag an empty part of the main or detached window if the normal handle is inconvenient.
 
 ## Showing and hiding modules
 
-Open **Settings > Modules** and toggle any module. Prism has seven audio scopes plus **Now Playing**.
+Open **Settings > Modules** and toggle any module. Prism has eight audio scopes plus **Now Playing**.
 
 Hiding a module:
 
@@ -51,13 +53,13 @@ Window positions and sizes are kept locally for the active profile. Shareable `.
 
 Native Wayland does not support exact geometry persistence, so Prism lets the compositor place detached windows.
 
-![Prism settings with a detached scope](images/settings-and-popout.png)
-
 ## Measurement overlays
 
 Spectrum, Spectrogram, Oscilloscope, and Waveform support pointer measurement. Press and drag on the scope to show a crosshair and live readout; release to dismiss it.
 
 The overlay reports values appropriate to the display, such as frequency and level or time and amplitude. Measurement temporarily hides normal hover chrome so the crosshair is not obscured.
+
+Use **Settings > Modules > Linked Analysis** to share compatible guides with other scopes. See [Linked Analysis](Understanding-the-Scopes#linked-analysis) for supported measurements.
 
 Rotation and mirroring are accounted for: the pointer reads the transformed point you see, while the measurement remains tied to the underlying scope data.
 
@@ -67,7 +69,7 @@ Spectrum, Oscilloscope, Spectrogram, and Waveform can be rotated to `0°`, `90°
 
 Rotation is useful for tall overlays and vertical monitor layouts. Mirroring changes which edge receives new history or how a display reads visually; it does not reverse channels or audio samples.
 
-Vectorscope, VU Meter, Loudness Meter, and Now Playing do not expose this general transform control because their internal layouts have mode-specific orientation behavior.
+Waterfall, Vectorscope, VU Meter, Loudness Meter, and Now Playing do not expose this general transform control because their internal layouts have mode-specific orientation behavior.
 
 ## Window position and pinning
 
@@ -75,9 +77,25 @@ Vectorscope, VU Meter, Loudness Meter, and Now Playing do not expose this genera
 
 **Pin to top** keeps the selected Prism window above normal application windows. The main rack and each detached scope have independent pin controls. Pinning does not make Prism visible over exclusive fullscreen applications on every operating system.
 
+## Reserve screen space on Windows
+
+In **Reposition window**, enable **Reserve screen space** and choose **Top** or **Bottom**. If no edge has been chosen, Bottom is used. The tray's window-position menu offers the same option.
+
+The main rack spans the chosen monitor edge and reserves a strip so maximized applications use the remaining workspace. This differs from simply pinning a floating window above other applications.
+
+- Resize the inward-facing edge to change the dock height.
+- Open **Settings** to show a separate panel beside the dock; settings do not enlarge the reserved strip.
+- Drag the grab handle to return to a floating rack under the pointer.
+- Disable **Reserve screen space** to restore the previous floating position and size.
+- Minimize or hide Prism to release the reservation; showing it restores the dock.
+
+Prism remembers the monitor, edge, height, and floating restore bounds locally, independently of profiles. Switching profiles keeps the rack docked. If the selected monitor disappears, Prism returns to a floating rack on the primary display; reconnecting the monitor does not automatically dock it again.
+
+Docking works with Solid, Blurred, and Clear backgrounds. It yields to a foreground fullscreen application and is available only on Windows with the required native support. See [Troubleshooting](Troubleshooting#windows-screen-space-reservation-is-unavailable-or-unexpected) for missing controls or unexpected positioning.
+
 ## Window backgrounds
 
-Under **Settings > Window**, choose:
+Under **Settings > Appearance > Background**, choose:
 
 | Mode | Behavior |
 | --- | --- |
@@ -106,7 +124,7 @@ The tray menu can:
 
 - show or hide Prism;
 - load a profile;
-- select an output or input source;
+- select an output, input, or available DAW Bridge source;
 - set rolling capture to Off, 5, 10, 30, or 60 seconds;
 - start or stop capture;
 - pin and reposition the main window;
@@ -115,6 +133,6 @@ The tray menu can:
 
 ## What profiles save
 
-Profiles save module order, visibility, relative width, every module setting, and detached state. Local metadata separately remembers main and popout window bounds. Theme selection, audio source, trim, frame target, window background, tray/login choices, and Now Playing credentials are not shareable profile content.
+Profiles save module order, visibility, relative width, every module setting, and detached state. Local metadata separately remembers main and popout window bounds. Theme selection, audio source and routing, trim, rolling duration/format, frame target, window background, Windows screen-space reservation, tray/login choices, and Now Playing credentials are not shareable profile content.
 
 See [Profiles](Profiles) for the save/import rules.

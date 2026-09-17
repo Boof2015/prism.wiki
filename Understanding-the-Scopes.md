@@ -1,12 +1,13 @@
 # Understanding the Scopes
 
-Prism's seven audio scopes answer different questions about the same captured signal. Their settings affect analysis or presentation inside Prism; they do not process the audio heard from the system or passed through a DAW plugin.
+Prism's eight audio scopes answer different questions about the same captured signal. Their settings affect analysis or presentation inside Prism; they do not process the audio heard from the system or passed through a DAW plugin.
 
 ## Choosing a scope
 
 | Scope | What it shows | Useful when you want to inspect |
 | --- | --- | --- |
 | **Spectrum** | Level across frequency at the current moment | Tonal balance, resonances, bass energy, harmonics, dominant notes |
+| **Waterfall** | Layered spectrum curves over recent history | Resonances, decays, and changing tonal balance |
 | **Spectrogram** | Frequency across a scrolling time history | Attacks, decays, moving tones, noise, repeating events |
 | **Oscilloscope** | A short, fast waveform window | Wave shape, transients, periodic signals, clipping |
 | **Waveform** | A longer scrolling amplitude history | Density, dynamics, left/right activity, changes over time |
@@ -39,7 +40,7 @@ Others only change how existing information is drawn:
 
 ## Frequency scale and range
 
-Spectrum and Spectrogram offer three horizontal frequency mappings:
+Spectrum, Spectrogram, and Waterfall offer three frequency mappings:
 
 | Scale | Practical effect |
 | --- | --- |
@@ -55,7 +56,7 @@ FFT size controls the tradeoff between frequency separation, time response, and 
 
 - Smaller values react quickly and cost less CPU but combine nearby frequencies.
 - Larger values separate nearby tones more clearly but need a longer sample window and more work.
-- Spectrum defaults to `2048`; Spectrogram defaults to `4096`.
+- Spectrum and Waterfall default to `2048`; Spectrogram defaults to `4096`.
 
 Use a moderate value first. Increase it when frequency detail matters more than immediate movement, and reduce it when many scopes or plugin instances make the interface heavy.
 
@@ -64,6 +65,7 @@ Use a moderate value first. Increase it when frequency detail matters more than 
 These controls all retain information, but in different ways:
 
 - Spectrum **Smoothing** steadies the live curve.
+- Waterfall **Smoothing** steadies the curve before it enters history; **History** sets how many seconds are retained, independently of ridge density.
 - Spectrum **Heat Smoothing** controls how the heat layer responds.
 - Vectorscope **Persistence** keeps older points visible briefly.
 - Spectrogram and Waveform **Speed** determine how much time fits in their scrolling history.
@@ -74,7 +76,7 @@ Higher retention is not more accurate by itself. It can make patterns easier to 
 
 Many audio spectra naturally fall toward high frequencies. A positive dB-per-octave tilt raises the high-frequency display progressively so broad tonal differences are easier to compare.
 
-Tilt does not apply EQ. Spectrum has separate live-curve and heatmap tilt controls; Spectrogram has one display tilt for its intensity map.
+Tilt does not apply EQ. Spectrum has separate live-curve and heatmap tilt controls; Spectrogram has one display tilt for its intensity map, and Waterfall has one for its spectrum ridges.
 
 ## Rotation, mirroring, and orientation
 
@@ -92,6 +94,22 @@ Spectrum can also show its strongest stable peak continuously:
 - **On** keeps the readout in a corner;
 - **Following** positions it near the detected peak while keeping it on-screen.
 
+## Linked Analysis
+
+Enable **Settings > Modules > Linked Analysis** to share compatible guides while pressing and dragging on a supported scope. It is Off by default and is saved with the desktop profile.
+
+| Measurement | Compatible displays |
+| --- | --- |
+| Frequency | Spectrum and Spectrogram |
+| Time ago within scrolling history | Spectrogram and Waveform |
+| Signed amplitude | Oscilloscope and Waveform |
+
+Guides work between the rack and detached scopes, including rotated or mirrored canvases. They disappear when the measured value is outside the target display's visible range. The short time window of Oscilloscope is not treated as the same timeline as scrolling history.
+
+Linked Analysis shares guides; it does not synchronize DAW transports or change capture routing. Waterfall, Vectorscope, and the level meters do not participate. In Spectrum's reference Difference view, frequency remains linkable, while a relative dB difference is not sent as an absolute level.
+
+For other ways to compare frequency content, see [Spectrum Reference Tracks](Spectrum-Reference-Tracks) and [Waterfall](Waterfall).
+
 ## Performance controls
 
 Under **Settings > Performance**, choose `10`, `30`, `60`, `120`, `144`, or **Sync**. The adjacent pill shows measured docked render FPS.
@@ -101,6 +119,12 @@ Under **Settings > Performance**, choose `10`, `30`, `60`, `120`, `144`, or **Sy
 - High targets help fast scopes feel immediate only when the display and computer can sustain them.
 
 Lowering render FPS does not reduce capture fidelity or change the data recorded by rolling capture.
+
+### What the latency measurement means
+
+The documented default four-scope rack measured approximately **7 ms median capture-to-render latency** on an M5 Pro at an observed 120 FPS. This measures receipt in Prism's capture callback through completion of canvas drawing commands. It excludes earlier audio buffering, GPU/compositor work, and the physical display, and does not establish when a particular sound change becomes visible.
+
+This is a result for that tested setup, not a guarantee for every platform, source, or layout. See the [measurement conditions and methodology](https://github.com/Boof2015/prism/blob/main/docs/latency.md) for the limits of the result.
 
 ## Interpreting levels safely
 
